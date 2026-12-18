@@ -1,0 +1,315 @@
+/* style.css - 《煙雨魂谷》古風水墨卷軸 UI 樣式表 */
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #12100e;
+  color: #f5f5f4;
+  font-family: 'PingFang TC', 'Microsoft JhengHei', serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  height: 100vh;
+  max-height: 820px;
+  background: #1c1917;
+  border: 3px solid #78716c;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.9);
+}
+
+/* 頂部資源與贊助列 */
+#hud {
+  background: #0c0a09;
+  padding: 7px 10px;
+  border-bottom: 2px solid #44403c;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  z-index: 10;
+}
+
+.res {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: bold;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: #292524;
+  border: 1px solid #ca8a04;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #fde047;
+}
+
+.kofi-btn {
+  text-decoration: none;
+  background: linear-gradient(135deg, #ea580c, #c2410c);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: bold;
+  border: 1px solid #fdba74;
+}
+
+/* 主戰鬥畫布區 */
+#stage-wrap {
+  position: relative;
+  flex: 1;
+  background: #e7e2d8;
+  overflow: hidden;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 畫布上方浮動狀態面板 */
+#overlay-ui {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.hp-box {
+  background: rgba(12, 10, 9, 0.85);
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #57534e;
+  flex: 1;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 6px;
+  background: #292524;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+#hp-fill { width: 100%; height: 100%; background: #22c55e; transition: width 0.1s; }
+#exp-fill { width: 0%; height: 100%; background: #38bdf8; transition: width 0.1s; }
+#stage-prog-fill { width: 0%; height: 100%; background: #f59e0b; transition: width 0.15s; }
+
+/* 虛擬搖桿 */
+#joystick-zone {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(12, 10, 9, 0.25);
+  border: 1px dashed rgba(28, 25, 23, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: rgba(28, 25, 23, 0.75);
+  font-weight: bold;
+  touch-action: none;
+}
+
+#joystick-knob {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(234, 179, 8, 0.75);
+  border: 2px solid #713f12;
+  position: absolute;
+  pointer-events: none;
+}
+
+/* 右下角大招與挑戰按鈕 */
+#quick-btns {
+  position: absolute;
+  bottom: 14px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: flex-end;
+}
+
+.q-btn {
+  padding: 8px 11px;
+  border-radius: 7px;
+  border: 2px solid #fde047;
+  background: rgba(185, 28, 28, 0.92);
+  color: #fff;
+  font-weight: bold;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.q-btn:disabled {
+  background: rgba(41, 37, 36, 0.85);
+  border-color: #57534e;
+  color: #a8a29e;
+}
+
+.town-btn {
+  background: rgba(21, 128, 61, 0.92);
+  border-color: #86efac;
+}
+
+/* 底部 5 大導覽列 */
+#bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #0c0a09;
+  border-top: 2px solid #44403c;
+}
+
+.nav-btn {
+  padding: 10px 2px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: #a8a29e;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-right: 1px solid #292524;
+}
+
+.nav-btn.active {
+  color: #fde047;
+  background: #292524;
+}
+
+/* 彈出式機能抽屜 */
+#drawer {
+  position: absolute;
+  inset: 38px 0 38px 0;
+  background: rgba(24, 21, 18, 0.98);
+  padding: 12px;
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 20;
+}
+
+#drawer.open {
+  display: flex;
+}
+
+.card {
+  background: #292524;
+  border: 1px solid #57534e;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #fde047;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 裝備品質顏色 */
+.q-white  { color: #e7e5e4; border-color: #78716c; }
+.q-green  { color: #4ade80; border-color: #22c55e; }
+.q-blue   { color: #38bdf8; border-color: #0284c7; }
+.q-purple { color: #c084fc; border-color: #9333ea; }
+.q-gold   { color: #facc15; border-color: #eab308; box-shadow: 0 0 8px rgba(250, 204, 21, 0.3); }
+
+/* 五部位裝備紙娃娃 */
+.equip-paperdoll {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.eq-box {
+  background: #1c1917;
+  border: 1px solid #57534e;
+  border-radius: 6px;
+  padding: 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.eq-box.selected-forge {
+  border: 2px solid #fde047;
+  background: #422006;
+}
+
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.item-slot {
+  background: #1c1917;
+  border: 1px solid #57534e;
+  border-radius: 6px;
+  padding: 7px;
+  font-size: 11px;
+}
+
+.action-sm {
+  background: #eab308;
+  color: #000;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 11px;
+  cursor: pointer;
+  margin-top: 5px;
+  width: 100%;
+}
+
+.action-sm:disabled {
+  background: #44403c;
+  color: #78716c;
+  cursor: not-allowed;
+}
+
+.affix-tag {
+  display: inline-block;
+  background: #422006;
+  color: #fde047;
+  border: 1px solid #ca8a04;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  margin-top: 3px;
+}

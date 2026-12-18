@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>煙雨魂谷：水墨像素刷寶RPG v4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- 頂部資源與 Cmnidi 贊助列 -->
+  <div id="hud">
+    <div class="res">
+      <span class="badge" id="lvl-badge">Lv.1 江湖散修</span>
+      <span style="color:#fbbf24;">💰<span id="gold-txt">200</span></span>
+      <span style="color:#38bdf8;">🪨玄鐵:<span id="stone-txt">4</span></span>
+      <span style="color:#c084fc;">📜殘頁:<span id="page-txt">0</span></span>
+    </div>
+    <a href="https://ko-fi.com" target="_blank" class="kofi-btn">🧋贊助</a>
+  </div>
+
+  <!-- 俯視角水墨戰鬥畫布 -->
+  <div id="stage-wrap">
+    <canvas id="canvas" width="450" height="650"></canvas>
+
+    <!-- 畫布上方浮動狀態面板 -->
+    <div id="overlay-ui">
+      <div class="hp-box">
+        <div style="font-size:11px; display:flex; justify-content:space-between;">
+          <span>氣血 <strong id="hp-txt">320/320</strong></span>
+          <span id="map-name-hud" style="color:#fde047;">煙雨鎮野外(普通)</span>
+        </div>
+        <div class="bar-bg"><div id="hp-fill"></div></div>
+        <div class="bar-bg" style="height:4px; margin-top:2px;"><div id="exp-fill"></div></div>
+        <div style="font-size:10px; color:#fbbf24; margin-top:3px; display:flex; justify-content:space-between;">
+          <span id="stage-prog-txt">清剿進度 0/12</span>
+        </div>
+        <div class="bar-bg" style="height:4px; margin-top:2px;"><div id="stage-prog-fill"></div></div>
+      </div>
+
+      <div class="hp-box" style="max-width:165px; text-align:right;">
+        <div style="font-size:10px; color:#a8a29e;">江湖戰力評估</div>
+        <div style="font-size:14px; font-weight:bold; color:#4ade80;">外功：<span id="atk-txt">28</span></div>
+        <div id="ally-hud" style="font-size:10px; color:#86efac; margin-top:4px;">隨從：無 (可至客棧招募)</div>
+      </div>
+    </div>
+
+    <!-- 虛擬搖桿 -->
+    <div id="joystick-zone">
+      <span>滑動走位</span>
+      <div id="joystick-knob"></div>
+    </div>
+
+    <!-- 右下角大招與召喚首領按鈕 -->
+    <div id="quick-btns">
+      <button id="boss-btn" class="q-btn town-btn" onclick="triggerManualBoss()">👹 召喚鎮守首領</button>
+      <button id="ult-btn" class="q-btn" onclick="castUltimate()" disabled>🔥 真氣聚氣 (0%)</button>
+    </div>
+  </div>
+
+  <!-- 彈出式功能抽屜 -->
+  <div id="drawer"></div>
+
+  <!-- 底部五大功能導覽列 -->
+  <div id="bottom-nav">
+    <button class="nav-btn active" onclick="toggleTab('battle', this)">⚔️ 野外歷練</button>
+    <button class="nav-btn" onclick="toggleTab('bag', this)">🎒 行頭 (<span id="bag-cnt">0</span>)</button>
+    <button class="nav-btn" onclick="toggleTab('forge', this)">🔥 鍛造淬火</button>
+    <button class="nav-btn" onclick="toggleTab('sect', this)">☯️ 門派通緝</button>
+    <button class="nav-btn" onclick="toggleTab('ally', this)">🤝 客棧懸賞</button>
+  </div>
+</div>
+
+<!-- 依序載入四大核心模組與主引擎 -->
+<script src="ink_engine.js"></script>
+<script src="data_items.js"></script>
+<script src="data_world.js"></script>
+<script src="game_core.js"></script>
+</body>
+</html>
