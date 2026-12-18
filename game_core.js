@@ -446,7 +446,7 @@ function loop() {
     }
   });
 
-// 劍氣、刀芒、拳勁命中與擊殺結算
+  // 劍氣、刀芒、拳勁命中與擊殺結算
   projectiles.forEach((p, pIdx) => {
     p.x += p.vx;
     p.y += p.vy;
